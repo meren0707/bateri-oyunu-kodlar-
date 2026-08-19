@@ -18,15 +18,15 @@ export default function App() {
   const [inputIndex, setInputIndex] = useState(0);
   const [round, setRound] = useState(0);
   const [best, setBest] = useState(0);
-  const [status, setStatus] = useState('Press Start to play');
+  const [status, setStatus] = useState('Free play — bash away!');
 
   const activeTimer = useRef<number | null>(null);
   const watchTimers = useRef<number[]>([]);
 
-  const flashPad = useCallback((id: DrumId) => {
+  const flashPad = useCallback((id: DrumId, duration = 140) => {
     setActivePad(id);
     if (activeTimer.current) window.clearTimeout(activeTimer.current);
-    activeTimer.current = window.setTimeout(() => setActivePad(null), 140);
+    activeTimer.current = window.setTimeout(() => setActivePad(null), duration);
   }, []);
 
   const trigger = useCallback(
@@ -51,7 +51,7 @@ export default function App() {
       seq.forEach((id, i) => {
         const t = window.setTimeout(() => {
           playDrum(id);
-          flashPad(id);
+          flashPad(id, 380);
           if (i === seq.length - 1) {
             const done = window.setTimeout(() => {
               setPhase('repeat');
