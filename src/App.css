@@ -1,0 +1,210 @@
+.app {
+  width: min(920px, 100%);
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.4rem;
+}
+
+.masthead {
+  text-align: center;
+}
+
+.masthead h1 {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: linear-gradient(120deg, #f472b6, #818cf8 60%, #38bdf8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.logo-dot {
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 50%;
+  background: #ff5470;
+  box-shadow: 0 0 18px 4px rgba(255, 84, 112, 0.7);
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.35); opacity: 0.7; }
+}
+
+.tagline {
+  margin: 0.4rem 0 0;
+  color: #94a3b8;
+  font-size: 1rem;
+}
+
+.modes {
+  display: inline-flex;
+  gap: 0.4rem;
+  padding: 0.35rem;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.12);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.mode {
+  border: none;
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.55rem 1.3rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.mode.active {
+  background: linear-gradient(120deg, #6366f1, #8b5cf6);
+  color: #fff;
+  box-shadow: 0 6px 20px -6px rgba(99, 102, 241, 0.8);
+}
+
+.scoreboard {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 74px;
+}
+
+.stat-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #64748b;
+}
+
+.stat-value {
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: #f8fafc;
+}
+
+.start {
+  border: none;
+  border-radius: 12px;
+  padding: 0.7rem 1.6rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #052e16;
+  background: linear-gradient(120deg, #34d399, #10b981);
+  cursor: pointer;
+  transition: transform 0.12s, box-shadow 0.2s, opacity 0.2s;
+  box-shadow: 0 8px 22px -8px rgba(16, 185, 129, 0.9);
+}
+
+.start:hover:not(:disabled) { transform: translateY(-1px); }
+.start:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.status {
+  margin: 0;
+  min-height: 1.4rem;
+  color: #e2e8f0;
+  font-size: 1.05rem;
+  text-align: center;
+}
+
+.pad-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.9rem;
+  width: 100%;
+}
+
+.pad-grid.locked {
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.pad {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 18px;
+  background: radial-gradient(
+      circle at 30% 25%,
+      color-mix(in srgb, var(--pad-color) 26%, transparent),
+      transparent 60%
+    ),
+    rgba(15, 23, 42, 0.72);
+  color: #e2e8f0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  transition: transform 0.08s ease, box-shadow 0.12s ease, border-color 0.12s;
+  user-select: none;
+}
+
+.pad:hover {
+  border-color: color-mix(in srgb, var(--pad-color) 60%, transparent);
+}
+
+.pad.active {
+  transform: scale(0.94);
+  border-color: var(--pad-color);
+  box-shadow: 0 0 0 2px var(--pad-color),
+    0 0 34px 6px color-mix(in srgb, var(--pad-color) 70%, transparent);
+  background: radial-gradient(
+      circle at 30% 25%,
+      color-mix(in srgb, var(--pad-color) 55%, transparent),
+      transparent 65%
+    ),
+    rgba(15, 23, 42, 0.72);
+}
+
+.pad-key {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--pad-color);
+}
+
+.pad-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+.hint {
+  color: #64748b;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.hint kbd {
+  display: inline-block;
+  padding: 0.1rem 0.45rem;
+  margin: 0 0.05rem;
+  border-radius: 6px;
+  background: rgba(148, 163, 184, 0.16);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  font-size: 0.8rem;
+  color: #e2e8f0;
+}
+
+@media (max-width: 560px) {
+  .pad-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
